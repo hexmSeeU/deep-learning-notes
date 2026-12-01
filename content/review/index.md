@@ -69,4 +69,6 @@
 
 [第四章 · 第一篇：从 token 到序列]({{< relref "/posts/from-tokens-to-sequences" >}}) 区分 token 与词、tokenizer 词表与 Embedding 表；回顾特殊 token、补齐和 mask，以及词表大小、序列长度与向量维度的 shape 对照。
 
+[第四章 · 第二篇：注意力的加权读取]({{< relref "/posts/attention-as-weighted-reading" >}}) 用矩阵行列理解谁读取谁，区分读取权重与来源向量；回顾输入相关权重、self-attention 与各样本独立计算的 shape。
+
 之后根据我们的实际讨论，逐步记录讲清楚的问题、仍然困惑的地方，以及值得回顾的例子。私人学习记录请保存在公开仓库之外。
