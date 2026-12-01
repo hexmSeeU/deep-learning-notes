@@ -78,13 +78,13 @@
 
 ## 04 · Transformer 与注意力 {#transformer}
 
-依赖：01、03；训练目标与优化部分会联系 02。共规划 12 篇，沿着“为什么需要上下文 → 注意力怎样计算 → 怎样组成完整 Transformer → 怎样生成文本”展开。安排已确认，各节尚未讨论，不提前撰写课程正文。
+依赖：01、03；训练目标与优化部分会联系 02。共规划 12 篇，沿着“为什么需要上下文 → 注意力怎样计算 → 怎样组成完整 Transformer → 怎样生成文本”展开。安排已确认，第一篇已根据讨论整理并发布，其余待讨论，不提前撰写课程正文。
 
 第三章的 Linear、归一化、残差和 Embedding 在组合时简要回顾；每篇围绕一个完整问题，结合具体数值与 shape 逐步讨论。
 
 | 顺序与篇目 | 计划讨论的内容 | 状态 |
 | --- | --- | --- |
-| 1. 从 token 到序列：文本怎样进入模型？ | token 不一定是一个字或词；tokenizer、词表、特殊 token；编号经过 Embedding 的 shape，区分 token 数与特征维度。 | 待讨论 |
+| 1. [从 token 到序列：文本怎样进入模型？]({{< relref "/posts/from-tokens-to-sequences" >}}) | tokenizer、编号约定与特殊 token；补齐、有效位置 mask，以及词表大小、序列长度和特征维度。 | 已讨论并发布 |
 | 2. 注意力：一个 token 怎样读取其他 token 的信息？ | 静态查表的局限；用具体例子理解权重、加权求和与上下文表示，先建立直觉，再引入 Q/K/V。 | 待讨论 |
 | 3. Q、K、V：注意力权重怎样算出来？ | 三组投影、点积打分、Softmax 与加权汇总；手算单头 self-attention，追踪 shape 和参数。 | 待讨论 |
 | 4. 缩放与 mask：哪些位置可以被看见？ | 除以 √dₖ 的原因；Softmax 前屏蔽位置；causal mask 与 padding mask，为什么不能只在输出后置零。 | 待讨论 |
@@ -103,7 +103,7 @@
 - 普通注意力的计算量和中间张量大小，随手算、shape 与缓存穿插讨论；FlashAttention 的分块和 IO 原理留到第六章。
 - RoPE 单独成篇，给二维旋转和相对位置关系留出解释空间。
 
-通常每篇阅读 5～7 分钟，Q/K/V、RoPE 和完整 block 可随实际讨论适当加长。实践目标：从张量形状写出小型 causal self-attention，检查 mask 是否泄漏未来信息，拼出小 Transformer。课程与实践均尚未展开。
+通常每篇阅读 5～7 分钟，Q/K/V、RoPE 和完整 block 可随实际讨论适当加长。实践目标：从张量形状写出小型 causal self-attention，检查 mask 是否泄漏未来信息，拼出小 Transformer。第一篇已讨论并整理，后续课程与实践尚未展开。
 
 ## 05 · LLM 的训练过程 {#llm-training}
 

@@ -67,4 +67,6 @@
 
 [第三章 · 第十五篇：Embedding]({{< relref "/posts/embedding" >}}) 区分整数索引、可学习表与查表输出；回顾重复编号的梯度汇总、one-hot 与无偏置 Linear 的对应，以及查表本身不结合上下文的边界。第三章十五篇已根据讨论整理完成。
 
+[第四章 · 第一篇：从 token 到序列]({{< relref "/posts/from-tokens-to-sequences" >}}) 区分 token 与词、tokenizer 词表与 Embedding 表；回顾特殊 token、补齐和 mask，以及词表大小、序列长度与向量维度的 shape 对照。
+
 之后根据我们的实际讨论，逐步记录讲清楚的问题、仍然困惑的地方，以及值得回顾的例子。私人学习记录请保存在公开仓库之外。
