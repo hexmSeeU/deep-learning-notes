@@ -78,9 +78,32 @@
 
 ## 04 · Transformer 与注意力 {#transformer}
 
-依赖：01、03。学习 tokenization、embedding、Q/K/V、scaled dot-product attention、causal mask、多头注意力、位置编码与 RoPE。
+依赖：01、03；训练目标与优化部分会联系 02。共规划 12 篇，沿着“为什么需要上下文 → 注意力怎样计算 → 怎样组成完整 Transformer → 怎样生成文本”展开。安排已确认，各节尚未讨论，不提前撰写课程正文。
 
-实践目标：从张量形状写出小型 causal self-attention，检查 mask 是否泄漏未来信息，拼出小 Transformer。章节尚未展开。
+第三章的 Linear、归一化、残差和 Embedding 在组合时简要回顾；每篇围绕一个完整问题，结合具体数值与 shape 逐步讨论。
+
+| 顺序与篇目 | 计划讨论的内容 | 状态 |
+| --- | --- | --- |
+| 1. 从 token 到序列：文本怎样进入模型？ | token 不一定是一个字或词；tokenizer、词表、特殊 token；编号经过 Embedding 的 shape，区分 token 数与特征维度。 | 待讨论 |
+| 2. 注意力：一个 token 怎样读取其他 token 的信息？ | 静态查表的局限；用具体例子理解权重、加权求和与上下文表示，先建立直觉，再引入 Q/K/V。 | 待讨论 |
+| 3. Q、K、V：注意力权重怎样算出来？ | 三组投影、点积打分、Softmax 与加权汇总；手算单头 self-attention，追踪 shape 和参数。 | 待讨论 |
+| 4. 缩放与 mask：哪些位置可以被看见？ | 除以 √dₖ 的原因；Softmax 前屏蔽位置；causal mask 与 padding mask，为什么不能只在输出后置零。 | 待讨论 |
+| 5. 多头注意力：为什么要分成多个头？ | 投影、拆头、各头计算、拼接与输出投影；头数和每头维度的关系，不保证各头自动形成明确分工。 | 待讨论 |
+| 6. 位置编码：模型怎样知道 token 的顺序？ | 缺少位置信息的问题；绝对位置表示、可学习位置向量、正弦位置编码，以及位置与内容的结合。 | 待讨论 |
+| 7. RoPE：为什么旋转 Q 和 K 能表达位置？ | 从二维旋转理解位置如何进入注意力分数、相对位置关系的来源，与直接加位置向量的区别。 | 待讨论 |
+| 8. Transformer block：怎样把组件接成一层？ | Attention、逐 token 的 FFN、残差与归一化；Pre-Norm、Post-Norm，区分跨 token 混合与特征变换。 | 待讨论 |
+| 9. Encoder、Decoder 与 Cross-Attention：结构有什么区别？ | 双向与因果读取；cross-attention 的 Q/K/V 来源；encoder-only、decoder-only、encoder-decoder 的计算与适用任务。 | 待讨论 |
+| 10. 从隐藏状态到下一个 token：语言模型怎样预测？ | 词表投影、logits、概率；一次前向计算多个位置，训练并行与生成时逐步追加的区别。 | 待讨论 |
+| 11. 自回归生成与 KV Cache：为什么不用每次重算？ | prefill、逐 token decode；缓存内容、可复用的原因、长度增长带来的缓存开销，区分计算节省与显存代价。 | 待讨论 |
+| 12. 生成策略：为什么同一个模型能给出不同答案？ | greedy、temperature、top-k、top-p、停止条件；采样与模型概率的关系，局部最可能不保证整段输出最佳。 | 待讨论 |
+
+本章范围与后续衔接：
+
+- 重点是计算原理和网络结构。第 10 节建立预测与训练的必要联系；完整数据构造、label shift、损失屏蔽、预训练与 SFT 留到第五章系统讨论。
+- 普通注意力的计算量和中间张量大小，随手算、shape 与缓存穿插讨论；FlashAttention 的分块和 IO 原理留到第六章。
+- RoPE 单独成篇，给二维旋转和相对位置关系留出解释空间。
+
+通常每篇阅读 5～7 分钟，Q/K/V、RoPE 和完整 block 可随实际讨论适当加长。实践目标：从张量形状写出小型 causal self-attention，检查 mask 是否泄漏未来信息，拼出小 Transformer。课程与实践均尚未展开。
 
 ## 05 · LLM 的训练过程 {#llm-training}
 
